@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Coiny&family=Dancing+Script:wght@700&display=swap"
+rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f2fcff;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   HỘP QUÀ
+========================= */
+
+#intro {
+    background: radial-gradient(#ffffff, #efffe7);
+    z-index: 10;
+    flex-direction: column;
+}
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    animation: shake 1.5s infinite;
+}
+
+#intro p {
+    color: #e47495;
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-12deg) scale(1.1);
+    }
+
+    75% {
+        transform: rotate(12deg) scale(1.1);
+    }
+}
+
+/* =========================
+   TRANG SINH NHẬT
+========================= */
+
+#birthday {
+    justify-content: space-evenly;
+    text-align: center;
+}
+
+.left {
+    animation: appear 1.5s ease;
+}
+
+h1 {
+    font-family: 'Coiny', cursive;
+    font-size: clamp(50px, 8vw, 110px);
+    line-height: 1.1;
+    color: white;
+    -webkit-text-stroke: 2px #222;
+    text-shadow: 0 6px #222;
+}
+
+h1 span {
+    color: #ffd500;
+}
+
+.date, .name {
+    background: #ffda00;
+    border: 2px solid #222;
+    border-radius: 40px;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-style: italic;
+    margin: 20px auto;
+}
+
+.date {
+    width: 80%;
+}
+
+button {
+    background: #ffda00;
+    border: 2px solid #222;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px #222;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffad00;
+    transform: scale(1.08);
+}
+
+.open {
+    margin-top: 60px;
+}
+
+/* =========================
+   ẢNH SINH NHẬT
+========================= */
+
+.right {
+    position: relative;
+    animation: up 2s ease;
+}
+
+.photo-frame {
+    position: relative;
+    width: min(32vw, 380px);
+    aspect-ratio: 1;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 4px solid #222;
+    background: #f2fcff;
+}
+
+.avatar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.name {
+    position: relative;
+    margin-top: -15px;
+    font-size: 20px;
+    z-index: 2;
+}
+
+.balloon {
+    position: absolute;
+    font-size: clamp(45px, 7vw, 100px);
+    animation: float 3s infinite ease-in-out;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.b1 {
+    top: -15%;
+    left: -15%;
+}
+
+.b2 {
+    top: 15%;
+    right: -18%;
+    animation-delay: 1s;
+}
+
+.b3 {
+    top: 0;
+    left: -25%;
+    animation-delay: 0.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes up {
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   HOA ANH ĐÀO RƠI
+========================= */
+
+.flower {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 3;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(115vh) rotate(360deg);
+    }
+}
+
+/* =========================
+   LÁ THƯ
+========================= */
+
+#letter {
+    background: #050505;
+    z-index: 20;
+}
+
+.paper {
+    position: relative;
+    background: #f4fdff;
+    width: min(80%, 850px);
+    min-height: 350px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px;
+    border: 12px dotted #ffd500;
+    outline: 2px solid #ffd500;
+    box-shadow: 0 0 30px #ffffff50;
+    text-align: center;
+    animation: appear 1s;
+    z-index: 2;
+}
+
+.paper h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #ac531b;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+#message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    line-height: 1.1;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 25px;
+}
+
+.close {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    padding: 3px 10px;
+    background: white;
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* =========================
+   ẢNH KỶ NIỆM RƠI
+========================= */
+
+.memory {
+    position: fixed;
+    top: -180px;
+    width: clamp(75px, 12vw, 150px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #0006;
+    pointer-events: none;
+    z-index: 30;
+    animation: photoFall 7s linear forwards;
+}
+
+@keyframes photoFall {
+    from {
+        transform: translateY(0) rotate(-30deg);
+    }
+
+    to {
+        transform: translateY(calc(100vh + 200px))
+                   rotate(50deg);
+    }
+}
+
+/* =========================
+   NÚT NHẠC
+========================= */
+
+#musicButton {
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    z-index: 50;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+/* =========================
+   GIAO DIỆN ĐIỆN THOẠI
+========================= */
+
+@media (max-width: 700px) {
+
+    #birthday {
+        flex-direction: column;
+        justify-content: center;
+        gap: 35px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: min(15vw, 8vh);
+    }
+
+    .photo-frame {
+        width: min(55vw, 30vh);
+    }
+
+    .name {
+        font-size: 16px;
+        padding: 10px 15px;
+    }
+
+    .date {
+        font-size: 15px;
+    }
+
+    .open {
+        margin-top: 12px;
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+
+    .paper {
+        width: 92%;
+        padding: 20px;
+        max-height: 80dvh;
+    }
+
+    #message {
+        font-size: 18px;
+    }
+
+    .paper h2 {
+        font-size: 30px;
+    }
+
+    .gift {
+        font-size: 95px;
+    }
+
+    #musicButton {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HỘP QUÀ -->
+
+<div id="intro" class="screen">
+
+    <div class="gift" onclick="openGift()">
+        🎁
+    </div>
+
+    <p>Nhấn để mở món quà</p>
+
+</div>
+
+<!-- TRANG SINH NHẬT -->
+
+<div id="birthday" class="screen hidden">
+
+    <div class="left">
+
+        <h1>
+            Happy🎉
+            <br>
+            <span>Birthday</span>
+        </h1>
+
+        <div class="date" id="date"></div>
+
+        <button class="open" onclick="openLetter()">
+            Mở thư 💌
+        </button>
+
+    </div>
+
+    <div class="right">
+
+        <div class="balloon b1">🎈</div>
+        <div class="balloon b2">🎈</div>
+        <div class="balloon b3">🎈</div>
+
+        <div class="photo-frame" id="photoFrame">
+
+            <img
+                id="avatar"
+                class="avatar"
+                alt="Ảnh sinh nhật"
+            >
+
+        </div>
+
+        <div class="name" id="name"></div>
+
+    </div>
+
+</div>
+
+<!-- LÁ THƯ -->
+
+<div id="letter" class="screen hidden">
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="paper" id="paper">
+
+        <button class="close" onclick="closeLetter()">
+            ×
+        </button>
+
+        <h2 id="titleLetter"></h2>
+
+        <div id="message"></div>
+
+        <button
+            id="start"
+            class="hidden"
+            onclick="rainPhotos()"
+        >
+            Start ❤️
+        </button>
+
+    </div>
+
+</div>
+
+<!-- NHẠC NỀN -->
+
+<audio id="music" loop preload="auto">
+    <source src="./nhac.mp3" type="audio/mpeg">
+</audio>
+
+<button
+    id="musicButton"
+    class="hidden"
+    onclick="toggleMusic()"
+    aria-label="Bật hoặc tắt nhạc"
+>
+    🎵
+</button>
+
+<script>
+
+// ======================================
+// THÔNG TIN SINH NHẬT
+// ======================================
+
+const ten = "Nguyễn Thị Lan Hương";
+
+const ngaySinh = "21 - 12";
+
+const danhSachAnh = [
+    "anh1.png",
+    "anh2.png",
+    "anh3.png",
+    "anh4.png",
+    "anh5.webp",
+    "anh6.png",
+    "anh7.png",
+    "anh8.png",
+    "anh9.png",
+    "anh10.png",
+    "anh11.png",
+    "anh12.png"
+];
+
+const loiChuc = `Chúc mừng sinh nhật bạn toi! 🎂
+
+Chúc bạn toi tuổi mới luôn xinh đẹp, vui vẻ,
+hạnh phúc và gặp thật nhiều may mắn.
+
+Mong sao những điều tốt đẹp nhất sẽ
+đến và luôn giữ được nụ cười tươi như bây giờ.
+
+Chúc mọi ước mơ của cậu đều trở thành
+hiện thực nhé!
+
+Happy Birthday ❤️`;
+
+// ======================================
+// ĐIỀU CHỈNH TỐC ĐỘ HIỆU ỨNG
+// ======================================
+
+const thoiGianDoiAnh = 4000;  // 4 giây đổi ảnh
+const thoiGianMoAnh = 1500;   // 1,5 giây chuyển mờ
+const tocDoHoa = 250;         // Tần suất tạo hoa
+const tocDoChu = 55;          // Tốc độ chạy chữ
+const tocDoAnhRoi = 450;      // Tần suất tạo ảnh rơi
+
+// ======================================
+// KHỞI TẠO
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+$("name").textContent = "🧡 " + ten + " 🧡";
+
+$("date").textContent = "★　 " + ngaySinh + "　 ★";
+
+$("avatar").src = danhSachAnh[0];
+
+$("titleLetter").innerHTML = `
+    Thân gửi<br>
+    <span style="font-size: 35px; color: #ff6699;">
+        ${ten}
+    </span>
+`;
+
+let index = 0;
+
+let typingTimer;
+let photoTimer;
+let letterOpened = false;
+let changing = false;
+let giftOpened = false;
+
+// Tải trước các ảnh để chuyển mượt hơn
+
+const preloadedImages = danhSachAnh.map(src => {
+    const img = new Image();
+    img.src = src;
+    return img;
+});
+
+// ======================================
+// MỞ HỘP QUÀ
+// ======================================
+
+function openGift() {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    $("intro").classList.add("hidden");
+
+    $("birthday").classList.remove("hidden");
+
+    $("musicButton").classList.remove("hidden");
+
+    const music = $("music");
+
+    music.volume = 1;
+    music.muted = false;
+
+    music.play().catch(error => {
+        $("musicButton").textContent = "🔇";
+        console.log("Không phát được nhạc:", error);
+    });
+
+    // 4 giây đổi một ảnh
+    setInterval(changeImage, thoiGianDoiAnh);
+
+    // Tạo hoa rơi
+    setInterval(createFlower, tocDoHoa);
+}
+
+// ======================================
+// BẬT TẮT NHẠC
+// ======================================
+
+function toggleMusic() {
+
+    const music = $("music");
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            $("musicButton").textContent = "🎵";
+        }).catch(() => {
+            alert("Không phát được nhạc. Hãy kiểm tra file nhac.mp3.");
+        });
+
+    } else {
+
+        music.pause();
+
+        $("musicButton").textContent = "🔇";
+
+    }
+}
+
+// ======================================
+// CHUYỂN ẢNH MƯỢT KHÔNG NHÁY TRẮNG
+// ======================================
+
+async function changeImage() {
+
+    if (changing || danhSachAnh.length < 2) return;
+
+    changing = true;
+
+    const current = $("avatar");
+
+    const next = new Image();
+
+    next.className = "avatar";
+    next.alt = "Ảnh sinh nhật";
+
+    try {
+
+        index = (index + 1) % danhSachAnh.length;
+
+        next.src = danhSachAnh[index];
+
+        // Đợi ảnh mới tải xong
+        await next.decode();
+
+        // Đặt ảnh mới lên trên ảnh cũ
+        $("photoFrame").appendChild(next);
+
+        // Chuyển ảnh mờ dần
+        await next.animate(
+            [
+                { opacity: 0 },
+                { opacity: 1 }
+            ],
+            {
+                duration: thoiGianMoAnh,
+                easing: "ease-in-out",
+                fill: "forwards"
+            }
+        ).finished;
+
+        // Xóa ảnh cũ sau khi chuyển xong
+        current.remove();
+
+        next.id = "avatar";
+
+    } catch (error) {
+
+        next.remove();
+
+        console.log("Không tải được ảnh:", error);
+
+    } finally {
+
+        changing = false;
+
+    }
+}
+
+// ======================================
+// HOA ANH ĐÀO RƠI
+// ======================================
+
+function createFlower() {
+
+    if (letterOpened) return;
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.textContent = "🌸";
+
+    flower.style.left = Math.random() * 100 + "vw";
+
+    flower.style.fontSize =
+        Math.random() * 15 + 8 + "px";
+
+    flower.style.opacity =
+        Math.random() * 0.6 + 0.3;
+
+    flower.style.animationDuration =
+        Math.random() * 5 + 5 + "s";
+
+    document.body.appendChild(flower);
+
+    flower.onanimationend = () => flower.remove();
+}
+
+// ======================================
+// MỞ THƯ VÀ CHẠY CHỮ
+// ======================================
+
+function openLetter() {
+
+    letterOpened = true;
+
+    $("letter").classList.remove("hidden");
+
+    $("start").classList.add("hidden");
+
+    $("message").textContent = "";
+
+    $("paper").scrollTop = 0;
+
+    const chars = Array.from(loiChuc);
+
+    let i = 0;
+
+    clearInterval(typingTimer);
+
+    typingTimer = setInterval(() => {
+
+        if (i < chars.length) {
+
+            $("message").textContent += chars[i];
+
+            i++;
+
+        } else {
+
+            clearInterval(typingTimer);
+
+            $("start").classList.remove("hidden");
+
+        }
+
+    }, tocDoChu);
+}
+
+// ======================================
+// ĐÓNG THƯ
+// ======================================
+
+function closeLetter() {
+
+    letterOpened = false;
+
+    $("letter").classList.add("hidden");
+
+    clearInterval(typingTimer);
+
+    clearInterval(photoTimer);
+
+    document.querySelectorAll(".memory").forEach(img => {
+        img.remove();
+    });
+
+    particles = [];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// ======================================
+// HIỆU ỨNG ẢNH KỶ NIỆM RƠI
+// ======================================
+
+function rainPhotos() {
+
+    $("start").classList.add("hidden");
+
+    clearInterval(photoTimer);
+
+    photoTimer = setInterval(() => {
+
+        const img = document.createElement("img");
+
+        img.src = danhSachAnh[
+            Math.floor(Math.random() * danhSachAnh.length)
+        ];
+
+        img.className = "memory";
+
+        img.style.left = Math.random() * 78 + "vw";
+
+        img.style.animationDuration =
+            Math.random() * 4 + 5 + "s";
+
+        document.body.appendChild(img);
+
+        img.onanimationend = () => img.remove();
+
+    }, tocDoAnhRoi);
+}
+
+// ======================================
+// PHÁO HOA
+// ======================================
+
+const canvas = $("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+function createFirework() {
+
+    if (!letterOpened) return;
+
+    const x = Math.random() * canvas.width;
+
+    const y = Math.random() * canvas.height * 0.8;
+
+    const color =
+        "hsl(" + Math.random() * 360 + ",100%,60%)";
+
+    for (let i = 0; i < 100; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            alpha: 1,
+
+            color: color
+
+        });
+    }
+}
+
+// ======================================
+// CHẠY HIỆU ỨNG PHÁO HOA
+// ======================================
+
+function animate() {
+
+    if (letterOpened) {
+
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = "rgba(0,0,0,0.18)";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+
+            const p = particles[i];
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vy += 0.045;
+
+            p.alpha -= 0.012;
+
+            if (p.alpha <= 0) {
+
+                particles.splice(i, 1);
+
+                continue;
+            }
+
+            ctx.globalAlpha = p.alpha;
+
+            ctx.fillStyle = p.color;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                p.x,
+                p.y,
+                2,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 500);
+
+animate();
+
+</script>
+
+</body>
+</html>
